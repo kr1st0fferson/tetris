@@ -52,7 +52,7 @@ function love.load()
         end 
     end
 
-    grid[18][4] = a
+    grid[18][4] = 'a'
 
 end
 
@@ -60,15 +60,12 @@ function love.update(dt)
 end
 
 function love.draw()
-    for y = 1, 4 do
-        for x = 1, 4 do
-            
-        end
-    end
-
     for y = 0, gridY do
         for x = 0, gridX do
-            love.graphics.setColor(.87, .87, .87) --sets color to grey
+            local block = grid[y][x]
+            local color = colors[block]
+
+            love.graphics.setColor(color)
 
             love.graphics.rectangle("fill", x*blockSize, y*blockSize , gap, gap)
         end
