@@ -5,6 +5,15 @@ function love.load()
     blockSize = 25         -- size of blocks
     gap = blockSize - 1     -- gap between each block
     
+    grid = {}
+
+    for y = 1, gridY do
+        grid[y] = {}
+        for x = 1, gridX do
+            grid[y][x] = ''
+        end 
+    end
+
     colors = {
         a = {0, 255, 255, 255}, -- cian
         e = {255, 255, 0, 255}, -- yellow
@@ -15,27 +24,15 @@ function love.load()
 
     shapes = {
         a = {
-            { 
-                {0,0,0,0},
-                {0,0,0,0},
-                {1,1,1,1},
-                {0,0,0,0}
-            },
-
             {
-                {0,1,0,0},
-                {0,1,0,0},
-                {0,1,0,0},
-                {0,1,0,0} 
+                {1,1,1,1}
             }
         },
 
         e = {
             {
-                {0,0,0,0},
-                {0,1,1,0},
-                {0,1,1,0},
-                {0,0,0,0}
+                {1,1},
+                {1,1}
             }
         },
 
@@ -44,25 +41,10 @@ function love.load()
                 {0,1,0,0},
                 {0,1,0,0},
                 {0,1,1,0},
-                {0,0,0,0},
-            },
-
-            {
-                {0,0,0,0},
-                {0,1,1,1},
-                {0,1,0,0},
-                {0,0,0,0},
-            },
-
-            {
-                {0,1,1,0},
-                {0,0,1,0},
-                {0,0,1,0},
-                {0,0,0,0},
             }
-        },
+        }
     }
-    
+
     pieceShape = 1   -- shape of the piece that is falling 
     pieceRotation = 1   -- rotation of the piece
 
@@ -75,11 +57,17 @@ function love.update(dt)
 end
 
 function love.draw()
+    for y = 1, 4 do
+        for x = 1, 4 do
+            
+        end
+    end
+
     for y = 0, gridY do
         for x = 0, gridX do
             love.graphics.setColor(.87, .87, .87) --sets color to grey
 
-            love.graphics.rectangle("fill", x * blockSize, y * blockSize, gap, gap)
+            love.graphics.rectangle("fill", x*blockSize, y*blockSize , gap, gap)
         end
     end
 end
