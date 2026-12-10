@@ -5,15 +5,6 @@ function love.load()
     blockSize = 25         -- size of blocks
     gap = blockSize - 1     -- gap between each block
     
-    grid = {}
-
-    for y = 1, gridY do
-        grid[y] = {}
-        for x = 1, gridX do
-            grid[y][x] = ''
-        end 
-    end
-
     colors = {
         a = {0, 255, 255, 255}, -- cian
         e = {255, 255, 0, 255}, -- yellow
@@ -50,6 +41,18 @@ function love.load()
 
     dropTimer = 0
     blockSpeed = 0.5    --speed with which the blocks will fall
+
+    grid = {}
+
+    -- initializes an empty board
+    for y = 1, gridY do
+        grid[y] = {}
+        for x = 1, gridX do
+            grid[y][x] = 0
+        end 
+    end
+
+    grid[18][4] = a
 
 end
 
