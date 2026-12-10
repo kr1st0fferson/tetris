@@ -2,6 +2,14 @@ function love.load()
     gridX = 10  -- number of columns
     gridY = 20  -- number of rows
 
+    grid = {}
+
+    for y = 1, gridY do
+        grid[y] = {}
+        for x = 1, gridX do
+            grid[y][x] = 0
+        end
+    end
     
     colors = {
         a = {0, 255, 255, 255}, -- cian
@@ -11,37 +19,11 @@ function love.load()
         u = {255, 0, 0, 255}    -- red
     }
 
-    shapes = {
-        a = {
-            {
-                {1,1,1,1}
-            }
-        },
-
-        e = {
-            {
-                {1,1},
-                {1,1}
-            }
-        },
-
-        i = {
-            {
-                {0,1,0,0},
-                {0,1,0,0},
-                {0,1,1,0},
-            }
-        }
-    }
-
     pieceShape = 1   -- shape of the piece that is falling 
     pieceRotation = 1   -- rotation of the piece
 
     dropTimer = 0
     blockSpeed = 0.5    --speed with which the blocks will fall
-
-
-
 end
 
 function love.update(dt)
