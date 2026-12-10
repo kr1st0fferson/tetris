@@ -4,19 +4,51 @@ function love.load()
 
     grid = {}
 
+    -- initializes an empty board
     for y = 1, gridY do
         grid[y] = {}
         for x = 1, gridX do
             grid[y][x] = 0
         end
     end
-    
+
     colors = {
-        a = {0, 255, 255, 255}, -- cian
-        e = {255, 255, 0, 255}, -- yellow
-        i = {0, 255, 0 , 255},  -- purple
-        o = {255, 165, 0, 255}, -- orange
-        u = {255, 0, 0, 255}    -- red
+        a = {0, 1, 1, 1},
+        e = {1, 1, 0, 1},
+        i = {0, 1, 0 , 1},
+        o = {1, 1, 0, 1},
+        u = {1, 0, 0, 1}
+    }
+
+    shapes = {
+        a = {
+            {1,1},
+            {1,1}
+        },
+        e = {
+            {0,0,0,0},
+            {1,1,1,1},
+            {0,0,0,0},
+            {0,0,0,0},
+        },
+        i = {
+            {0,1,0,0},
+            {0,1,0,0},
+            {0,1,1,0},
+            {0,0,0,0}
+        },
+        o = {
+            {0,0,0,0},
+            {0,1,0,0},
+            {1,1,1,0},
+            {0,0,0,0}
+        },
+        u = {
+            {0,1,1,0},
+            {0,0,1,0},
+            {0,0,0,0},
+            {0,0,0,0},
+        }
     }
 
     pieceShape = 1   -- shape of the piece that is falling 
@@ -33,14 +65,9 @@ function love.draw()
     local blockSize = 25         -- size of blocks
     local gap = blockSize - 1     -- gap between each block
 
-    for y = 0, gridY do
-        for x = 0, gridX do
-            local block = grid[y][x]
-            local color = colors[block]
-
-            love.graphics.setColor(color)
-
-            love.graphics.rectangle("fill", x*blockSize, y*blockSize , gap, gap)
+    for y = 1, gridY do
+        for x = 1, gridX do
+            love.graphics.rectangle("fill", (x-1) * blockSize, (y-1) * blockSize , gap, gap)
         end
     end
 end
