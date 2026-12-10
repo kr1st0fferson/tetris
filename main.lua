@@ -62,6 +62,13 @@ function love.load()
             }
         },
     }
+    
+    pieceShape = 1   -- shape of the piece that is falling 
+    pieceRotation = 1   -- rotation of the piece
+
+    dropTimer = 0
+    blockSpeed = 0.5    --speed with which the blocks will fall
+
 end
 
 function love.update(dt)
