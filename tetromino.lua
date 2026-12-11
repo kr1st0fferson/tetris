@@ -4,7 +4,7 @@ function Tetromino.new(self, x, y, shape)
     self.x = x
     self.y = y
     self.shape = shape
-    self.color = math.random(colors) -- cant figure out why i cant use colors here
+    self.color = math.random(#colors)
     self.rotation = 0
 end
 
