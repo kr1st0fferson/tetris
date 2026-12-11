@@ -20,7 +20,7 @@ colors = {
     pink = {1,0,1}
 }
 
-local grid = {}
+grid = {}
 
 -- initializes an empty board
 function newGrid()
