@@ -45,6 +45,7 @@ end
 function love.load()
     Object = require "libraries/classic"
     require "tetromino"
+    require "tetris"
 
     newGrid()
 
