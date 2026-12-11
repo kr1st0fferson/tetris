@@ -45,3 +45,8 @@ function clearLines()
         end
     end
 end
+
+-- locks the piece in place and creates a new piece
+function lockPiece()
+    for y, row in ipairs()
+end
