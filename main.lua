@@ -5,6 +5,22 @@ local blockSpeed = 0.5    --speed with which the blocks will fall
 local currentPiece, nextPiece
 local score = 0
 
+local shapes = {
+    { {1,1,1,1} },          -- I
+
+    { {1,1}, {1,1} },       -- O
+
+    { {0,1,0}, {1,1,1} },   -- T
+
+    { {1,1,0}, {0,1,1} }    -- Z
+}
+
+local colors = {
+    i = {1,0,0},        -- red
+    o = {0,0,1},        -- blue
+    t = {0,1,0,1},      -- green
+    z = {1,0,0}         -- red
+}
 
 local grid = {}
 
@@ -27,7 +43,6 @@ end
 
 function love.load()
     Object = require "classic"
-
     newGrid()
 
     currentPiece = newPiece()
