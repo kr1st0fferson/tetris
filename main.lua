@@ -17,9 +17,9 @@ local shapes = {
 
 colors = {
     red = {1,0,0},
-    blue = {0,0,1},     
+    blue = {0,0,1},
     green = {0,1,0,1},
-    
+    pink = {1,0,1}
 }
 
 local grid = {}
