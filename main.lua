@@ -15,11 +15,11 @@ local shapes = {
     { {1,1,0}, {0,1,1} }    -- Z
 }
 
-local colors = {
-    i = {1,0,0},        -- red
-    o = {0,0,1},        -- blue
-    t = {0,1,0,1},      -- green
-    z = {1,0,0}         -- red
+colors = {
+    red = {1,0,0},
+    blue = {0,0,1},     
+    green = {0,1,0,1},
+    
 }
 
 local grid = {}
@@ -43,7 +43,7 @@ end
 
 
 function love.load()
-    Object = require "classic"
+    Object = require "libraries/classic"
     require "tetromino"
 
     newGrid()
