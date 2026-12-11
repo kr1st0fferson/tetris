@@ -48,5 +48,11 @@ end
 
 -- locks the piece in place and creates a new piece
 function lockPiece()
-    for y, row in ipairs()
+    for y, row in ipairs(shapes) do
+        for x, cols in ipairs(row) do
+            if cols ~= 0 then
+
+            end
+        end
+    end
 end
