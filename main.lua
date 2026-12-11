@@ -18,10 +18,12 @@ local shapes = {
 local grid = {}
 
 -- initializes an empty board
-for y = 1, rows do
-    grid[y] = {}
-    for x = 1, cols do
-        grid[y][x] = 0
+function newGrid()
+    for y = 1, rows do
+        grid[y] = {}
+        for x = 1, cols do
+            grid[y][x] = 0
+        end
     end
 end
 
@@ -33,19 +35,25 @@ end
 
 
 function love.load()
+    newGrid()
+
+    currentPiece = newPiece()
+    nextPiece = newPiece()
 
 end
 
 function love.update(dt)
+
 end
 
 function love.draw()
-    local blockSize = 25         -- size of blocks
+    local blockSize = 27        -- size of blocks
     local gap = blockSize - 1     -- gap between each block
 
+    love.graphics.setColor(0.2, 0.2, 0.2)
     for y = 1, rows do
         for x = 1, cols do
-            love.graphics.rectangle("fill", (x-1) * blockSize, (y-1) * blockSize , gap, gap)
+            love.graphics.rectangle("line", (x-1) * blockSize, (y-1) * blockSize , gap, gap)
         end
     end
 end
