@@ -1,7 +1,7 @@
-local cols = 10  -- number of columns
-local rows = 20  -- number of rows
+local cols = 10             -- number of columns
+local rows = 20             -- number of rows
 local timer = 0
-local blockSpeed = 0.5    --speed with which the blocks will fall
+local blockSpeed = 0.5      --speed with which the blocks will fall
 local currentPiece, nextPiece
 local score = 0
 
@@ -34,6 +34,7 @@ function newGrid()
     end
 end
 
+-- creates a new piece 
 function newPiece()
     local pieceShape = shapes[math.random(#shapes)] -- # is a length operator which works for both strings and arrays
     return { pieceShape, x = math.floor (cols/2) -1, y = 0 } -- math.floor ensures that col/2 returns an integer instead of decimal 
@@ -43,6 +44,8 @@ end
 
 function love.load()
     Object = require "classic"
+    require "tetromino"
+
     newGrid()
 
     currentPiece = newPiece()
@@ -51,7 +54,6 @@ function love.load()
 end
 
 function love.update(dt)
-
 end
 
 function love.draw()
