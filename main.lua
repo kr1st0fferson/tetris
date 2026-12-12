@@ -4,13 +4,13 @@ timer = 0
 blockSpeed = 0.5      --speed with which the blocks will fall
 
 shapes = {
-    { {1,1,1,1} },          -- I
+    i = { {1,1,1,1} },          -- I
 
-    { {1,1}, {1,1} },       -- O
+    o = { {1,1}, {1,1} },       -- O
 
-    { {0,1,0}, {1,1,1} },   -- T
+    t = { {0,1,0}, {1,1,1} },   -- T
 
-    { {1,1,0}, {0,1,1} }    -- Z
+    z = { {1,1,0}, {0,1,1} }    -- Z
 }
 
 colors = {
@@ -39,12 +39,14 @@ function love.load()
 
     newGrid()
 
-    currentPiece = newPiece()
-    nextPiece = newPiece()
+    
 
 end
 
 function love.update(dt)
+    function movePiece()
+        currentPiece.y = currentPiece.y + dt
+    end
 end
 
 function love.draw()
@@ -57,4 +59,6 @@ function love.draw()
             love.graphics.rectangle("line", (x-1) * blockSize, (y-1) * blockSize , gap, gap)
         end
     end
+
+    currentPiece = Tetromino(cols/2, 0)
 end
