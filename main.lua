@@ -18,33 +18,24 @@ function love.load()
 
     -- 4 x 4 grid
     shapes = {
-        { {0,0,0,0}, {1,1,1,1} },     -- [1] = I
+        { {1,1,1,1}, {0,0,0,0} },     -- I
 
-        { {0,1,1,0}, {0,1,1,0} },     -- [2] = O
+        { {0,1,1,0}, {0,1,1,0} },     -- O
 
-        { {0,0,1,0}, {0,1,1,1} },     -- [3] = T
+        { {0,0,1,0}, {0,1,1,1} },     -- T
 
-        { {0,1,1,0}, {0,1,1,0} }      -- [4] = Z
+        { {0,1,1,0}, {0,1,1,0} }      -- Z
     }
+
+    pieceType = 1
 
     colors = {
         [''] = {0.2,0.2,0.2},
-        i = {1,0,0},        -- red
-        o = {0,0,1},        -- blue
-        t = {0,1,0,1},      -- green
-        z = {1,0,1}         -- pink
+        {1,0,0},        -- red
+        {0,0,1},        -- blue
+        {0,1,0,1},      -- green
+        {1,0,1}         -- pink
     }
-
-    -- made a 4x4 grid for block
-    -- this is me experimenting lol
-    block = {}
-    for y = 1, 4 do
-        block[y] = {}
-        for x = 1, 4 do
-            block[y][x] = 0
-        end
-    end
-
 end
 
 function love.update(dt)
@@ -62,12 +53,13 @@ function love.draw()
         end
     end
 
-    for y, valueY in ipairs(shapes) do
-        if valueY ~= 0 then
-            for x, valueX in ipairs(shapes) do
-                if valueX ~= 0 then
-                    block[y][x] = colors[]
-                end
+    for y = 1, 4 do
+        for x = 1, 4 do
+            block = shapes[math.random(4)][y][x]
+            if block ~= 0 then
+                love.graphics.setColor(colors[math.random(4)])
+            else
+                love.graphics.setColor(0.2, 0.2, 0.2)
             end
         end
     end
