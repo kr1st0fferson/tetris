@@ -72,10 +72,7 @@ function love.draw()
     -- draws a block by calling drawPiece(index, x, y)
     for y = 1, 2 do
         for x = 1, 4 do
-            currentBlock = shapes[value][y][x]      -- note to self: the 4 should be a variable that changes everytime this function is called
-            if currentBlock ~= 0 then
-                    drawPiece(value, x, y)
-            end
+            currentBlock = shapes[value][y][x]
         end
     end
 end
