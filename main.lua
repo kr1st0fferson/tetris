@@ -35,10 +35,11 @@ function love.load()
         {1,0,1}         -- pink
     }
 
-    value = 1
+    value = 1 -- just the name of the parameter i used in a few places. 
 end
 
 function love.update(dt)
+    -- pressing spacebar changes the shape
     function love.keypressed(key)
         if key == "space" then
             value = math.random(4)
@@ -46,6 +47,7 @@ function love.update(dt)
         return value
     end
     
+    -- wip lol
     function movePiece()
         posY = posY + 1 * dt
     end
@@ -67,10 +69,11 @@ function love.draw()
         end
     end
 
+    -- draws a block by calling drawPiece(index, x, y)
     for y = 1, 2 do
         for x = 1, 4 do
-            currentPiece = shapes[value][y][x]      -- note to self: the 4 should be a variable that changes everytime this function is called
-            if currentPiece ~= 0 then
+            currentBlock = shapes[value][y][x]      -- note to self: the 4 should be a variable that changes everytime this function is called
+            if currentBlock ~= 0 then
                     drawPiece(value, x, y)
             end
         end
