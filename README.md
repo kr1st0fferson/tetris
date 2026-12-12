@@ -39,6 +39,21 @@ But Im actually very proud that I made it this far. It was a long journey gettin
 
 Just going on step at a time :)
 
+## Install Instructions:
+
+- Download the zip file.
+- Extract the zip file.
+- Double click "ping-pong.app".
+
+if your MacOS doesnt run the application:
+
+- Go to System Preferences.
+- Click Security and Privacy.
+- Click the lock to make changes.
+- Allow the game to run anyway.
+
+note: this game can only run on MacOS!!!
+
 ## How the Game Looks like (lol):
 
 <img src = "gameplay.png" alt = "screenshot"> 
