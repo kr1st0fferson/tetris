@@ -1,4 +1,4 @@
-Tetris = Object.extend(Object)
+
 
 -- this will contain the main game logic. 
 -- it will have methods for creating a new piece, lock piece, etc.
@@ -12,7 +12,7 @@ function Tetris:new(width, height)
 end
 
 -- creates a new piece 
-function newPiece()
+function newPiecee()
     local pieceShape = shapes[math.random(#shapes)] -- '#' is a length operator which works for both strings and arrays
     return {
         pieceShape,

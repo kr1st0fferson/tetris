@@ -34,36 +34,41 @@ function love.load()
         {0,1,0,1},      -- green
         {1,0,1}         -- pink
     }
+
+    value = 1
 end
 
 function love.update(dt)
+    function love.keypressed(key)
+        if key == "space" then
+            value = math.random(4)
+        end
+    end
+    return value
 end
 
 function love.draw()
     local blockSize = 27        -- size of blocks
     local gap = blockSize - 1     -- gap between each block
 
+    function drawPiece(index, x, y)
+        love.graphics.setColor(colors[index])
+        love.graphics.rectangle("fill", (x-1)*blockSize, (y-1)*blockSize, gap, gap)
+    end
+
     -- for drawing a board
     for y = 1, rows do
         for x = 1, cols do
-            love.graphics.setColor(0.2,0.2,0.2)
-            love.graphics.rectangle("line", (x-1) * blockSize, (y-1) * blockSize , gap, gap)
+            drawPiece(grid[y][x], x, y)
         end
     end
 
-    local index = math.random(4)
-
-    function drawPiece()
-        for y = 1, 2 do
-            for x = 1, 4 do
-                block = shapes[index][y][x]
-                if block ~= 0 then
-                    love.graphics.setColor(colors[2])
-                    love.graphics.rectangle("fill", (x-1)*blockSize, (y-1)*blockSize, gap, gap)
-                end
+    for y = 1, 2 do
+        for x = 1, 4 do
+            currentPiece = shapes[value][y][x]      -- note to self: the 4 should be a variable that changes everytime this function is called
+            if currentPiece ~= 0 then
+                    drawPiece(value, x, y)
             end
         end
     end
-
-    drawPiece()
 end
