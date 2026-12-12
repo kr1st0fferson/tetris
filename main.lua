@@ -43,8 +43,12 @@ function love.update(dt)
         if key == "space" then
             value = math.random(4)
         end
+        return value
     end
-    return value
+    
+    function movePiece()
+        posY = posY + 1 * dt
+    end
 end
 
 function love.draw()
