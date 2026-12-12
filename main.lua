@@ -53,14 +53,13 @@ function love.draw()
         end
     end
 
-    for y = 1, 4 do
-        for x = 1, 4 do
-            block = shapes[math.random(4)][y][x]
+   --[[  for y = 1, 4 do
+        for x = 1, 4 do ]]
+            block = shapes[pieceType][1][1]
             if block ~= 0 then
-                love.graphics.setColor(colors[math.random(4)])
-            else
-                love.graphics.setColor(0.2, 0.2, 0.2)
+                love.graphics.setColor(colors[3])
             end
-        end
-    end
+            block = grid[12][4]
+    --[[     end
+    end ]]
 end
