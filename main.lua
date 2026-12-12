@@ -44,7 +44,7 @@ end
 function love.draw()
     local blockSize = 27        -- size of blocks
     local gap = blockSize - 1     -- gap between each block
-    
+
     -- for drawing a board
     for y = 1, rows do
         for x = 1, cols do
@@ -53,13 +53,15 @@ function love.draw()
         end
     end
 
-    for y = 1, 4 do
+    for y = 1, 2 do
         for x = 1, 4 do
             block = shapes[pieceType][y][x]
             if block ~= 0 then
                 love.graphics.setColor(colors[3])
-                love.graphics.rectangle("fill", x, y, gap, gap)
+                love.graphics.rectangle("fill", (x-1)*blockSize, (y-1)*blockSize, gap, gap)
             end
         end
     end
+    
+
 end
