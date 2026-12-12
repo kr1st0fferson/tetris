@@ -24,10 +24,8 @@ function love.load()
 
         { {0,0,1,0}, {0,1,1,1} },     -- T
 
-        { {0,1,1,0}, {0,1,1,0} }      -- Z
+        { {0,1,1,0}, {0,0,1,1} }      -- Z
     }
-
-    pieceType = 1
 
     colors = {
         [''] = {0.2,0.2,0.2},
@@ -53,15 +51,26 @@ function love.draw()
         end
     end
 
-    for y = 1, 2 do
-        for x = 1, 4 do
-            block = shapes[pieceType][y][x]
-            if block ~= 0 then
-                love.graphics.setColor(colors[3])
-                love.graphics.rectangle("fill", (x-1)*blockSize, (y-1)*blockSize, gap, gap)
+    local function newShape()
+        pieceShape = math.random(4)
+        return pieceShape
+    end
+
+    index = newShape()
+    
+    local function drawPiece()
+        for y = 1, 2 do
+            for x = 1, 4 do
+                block = shapes[index][y][x]
+                if block ~= 0 then
+                    love.graphics.setColor(colors[2])
+                    love.graphics.rectangle("fill", (x-1)*blockSize, (y-1)*blockSize, gap, gap)
+                end
             end
         end
     end
+
+    drawPiece()
     
 
 end
