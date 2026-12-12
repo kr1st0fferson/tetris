@@ -2,13 +2,13 @@ function love.load()
     cols = 10             -- number of columns
     rows = 20             -- number of rows
     timer = 0
+    score = 0
 
     blockSpeed = 0.5      --speed with which the blocks will fall
 
     grid = {}
 
     -- initializes an empty board
-
     for y = 1, rows do
         grid[y] = {}
         for x = 1, cols do
@@ -16,15 +16,14 @@ function love.load()
         end
     end
 
-
     shapes = {
-        { {1,1,1,1} },          -- I
+        { {1,1,1,1} },          -- [1] = I
 
-        { {1,1}, {1,1} },       -- O
+        { {1,1}, {1,1} },       -- [2] = O
 
-        { {0,1,0}, {1,1,1} },   -- T
+        { {0,1,0}, {1,1,1} },   -- [3] = T
 
-        { {1,1,0}, {0,1,1} }    -- Z
+        { {1,1,0}, {0,1,1} }    -- [4] = Z
     }
 
     colors = {
@@ -35,11 +34,14 @@ function love.load()
         z = {1,0,1}         -- pink
     }
 
-    -- temporary
-    grid[10][4] = 'i'
-    grid[5][2] = 'o'
-    grid[12][10] = 'z'
-    grid[2][2] = 't'
+    block = {}
+    for y = 1, 4 do
+        block[y] = {}
+        for x = 1, 4 do
+            block[y][x] = 0
+        end
+
+    end
 
 end
 
@@ -50,15 +52,17 @@ function love.draw()
     local blockSize = 27        -- size of blocks
     local gap = blockSize - 1     -- gap between each block
     
+    -- for drawing a board
     for y = 1, rows do
         for x = 1, cols do
-            
-            block = grid[y][x]
-            love.graphics.setColor(colors[block])
-
-            love.graphics.rectangle("fill", (x-1) * blockSize, (y-1) * blockSize , gap, gap)
+            love.graphics.setColor(0.2,0.2,0.2)
+            love.graphics.rectangle("line", (x-1) * blockSize, (y-1) * blockSize , gap, gap)
         end
     end
 
-
+    for y, valueY in ipairs(shapes) do
+        if valueY ~= 0 then
+            
+        end
+    end
 end
