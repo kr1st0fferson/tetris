@@ -21,6 +21,24 @@ another one lol.
 - Being able to move the blocks using arrow keys. 
 - Adding a scoring system. 
 
+## Why I made this:
+
+Because I wanna work on smaller projects first to improve my coding skills before moving on to making a game that Id actually wanna play. 
+
+I really like coding and I wanna get good at it. 
+
+I think coding a small project for 10 hours every week sounds like a pretty fast way to git gud.
+
+## How I made it:
+Used Lua and love2d.
+
+This week made me realize just how much I dont know anything about Lua lol, or anything in general. 
+Basic concepts like drawing a block took me fucking agesssss dude. It was insane. 
+
+But Im actually very proud that I made it this far. It was a long journey getting the game to look like this (and its still far from being good, I know). 
+
+Just going on step at a time :)
+
 ## How the Game Looks like (lol):
 
 <img src = "gameplay.png" alt = "screenshot"> 
