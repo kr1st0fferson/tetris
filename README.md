@@ -2,12 +2,12 @@
 
 ## Intro:
 
-hi, this week i made tetris!!! 
-but 
-its really bad... 
+Hi, this week I made tetris!!! 
+But 
+Its really bad... 
 
-you see, this week was very hard. and i was not able to complete the game in 10 hours. 
-i mightttt work on it again next week? but not sure. id like a break from this project and move on to
+You see, this week was very hard. and I was not able to complete the game in 10 hours. 
+I mightttt work on it again next week? but not sure. Id like a break from this project and move on to
 another one lol. 
 
 ## What Works So Far:
