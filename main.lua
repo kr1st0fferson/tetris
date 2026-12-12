@@ -53,13 +53,13 @@ function love.draw()
         end
     end
 
-   --[[  for y = 1, 4 do
-        for x = 1, 4 do ]]
-            block = shapes[pieceType][1][1]
+    for y = 1, 4 do
+        for x = 1, 4 do
+            block = shapes[pieceType][y][x]
             if block ~= 0 then
                 love.graphics.setColor(colors[3])
+                love.graphics.rectangle("fill", x, y, gap, gap)
             end
-            block = grid[12][4]
-    --[[     end
-    end ]]
+        end
+    end
 end
