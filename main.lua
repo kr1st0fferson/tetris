@@ -1,52 +1,48 @@
-cols = 10             -- number of columns
-rows = 20             -- number of rows
-timer = 0
-blockSpeed = 0.5      --speed with which the blocks will fall
+function love.load()
+    cols = 10             -- number of columns
+    rows = 20             -- number of rows
+    timer = 0
 
-shapes = {
-    i = { {1,1,1,1} },          -- I
+    grid = {}
 
-    o = { {1,1}, {1,1} },       -- O
-
-    t = { {0,1,0}, {1,1,1} },   -- T
-
-    z = { {1,1,0}, {0,1,1} }    -- Z
-}
-
-colors = {
-    red = {1,0,0},
-    blue = {0,0,1},
-    green = {0,1,0,1},
-    pink = {1,0,1}
-}
-
-grid = {}
-
--- initializes an empty board
-function newGrid()
-    for y = 1, rows do
-        grid[y] = {}
-        for x = 1, cols do
-            grid[y][x] = 0
+    -- initializes an empty board
+    function newGrid()
+        for y = 1, rows do
+            grid[y] = {}
+            for x = 1, cols do
+                grid[y][x] = 0
+            end
         end
     end
-end
 
-function love.load()
-    Object = require "libraries/classic"
-    require "tetromino"
-    require "tetris"
+    blockSpeed = 0.5      --speed with which the blocks will fall
+    block = {
+        x = cols/2,
+        y = 0,
 
-    newGrid()
+    }
 
-    
+    shapes = {
+        { {1,1,1,1} },          -- I
+
+        { {1,1}, {1,1} },       -- O
+
+        { {0,1,0}, {1,1,1} },   -- T
+
+        { {1,1,0}, {0,1,1} }    -- Z
+    }
+
+    colors = {
+        i = {1,0,0},      -- red
+        o = {0,0,1},     -- blue
+        t = {0,1,0,1},  -- green
+        z = {1,0,1}      -- pink
+    }
 
 end
 
 function love.update(dt)
-    function movePiece()
-        currentPiece.y = currentPiece.y + dt
-    end
+    timer = timer + dt
 end
 
 function love.draw()
@@ -60,5 +56,5 @@ function love.draw()
         end
     end
 
-    currentPiece = Tetromino(cols/2, 0)
+
 end

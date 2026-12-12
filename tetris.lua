@@ -3,7 +3,7 @@ Tetris = Object.extend(Object)
 -- this will contain the main game logic. 
 -- it will have methods for creating a new piece, lock piece, etc.
 
-function Tetris(self, width, height)
+function Tetris:new(width, height)
     self.width = width
     self.height = height
     self.currentPiece = self.newPiece()
