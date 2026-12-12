@@ -27,6 +27,9 @@ function love.load()
         { {0,1,1,0}, {0,0,1,1} }      -- Z
     }
 
+    index = math.random(4)
+
+
     colors = {
         [''] = {0.2,0.2,0.2},
         {1,0,0},        -- red
@@ -51,13 +54,6 @@ function love.draw()
         end
     end
 
-    local function newShape()
-        pieceShape = math.random(4)
-        return pieceShape
-    end
-
-    index = newShape()
-    
     local function drawPiece()
         for y = 1, 2 do
             for x = 1, 4 do
